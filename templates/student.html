@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="hero compact"><div><h1>Hi {{logged_user.full_name}}! 🌟</h1><p>Ready to learn something new?</p></div><div class="mascot">🧒✨</div></div>
+<div class="grid stats"><div class="stat">📈 Progress <b>{{percent}}%</b></div><div class="stat">⭐ Points <b>{{points}}</b></div><div class="stat">🏅 Badges <b>{{badges|length}}</b></div></div>
+<div class="progress"><span style="width:{{percent}}%"></span></div>
+<h2>Subjects</h2><div class="grid cards">{% for s in subjects %}<div class="card"><h3>{{s.name}}</h3><p>{{s.description}}</p></div>{% endfor %}</div>
+<h2>Lessons</h2><div class="grid cards">{% for l in lessons %}
+<div class="card lesson-card"><span class="pill">{{l.subject}}</span><h3>{{l.title}}</h3><p>{{l.content}}</p>
+{% if l.done %}<span class="done">✓ Completed</span>{% else %}<a class="btn" href="{{url_for('lesson',lesson_id=l.id)}}">Learn ▶</a>{% endif %}</div>
+{% endfor %}</div>
+<h2>Quizzes</h2><div class="grid cards">{% for q in quizzes %}<div class="card"><h3>📝 {{q.title}}</h3><p>{{q.description}}</p><a class="btn" href="{{url_for('take_quiz',quiz_id=q.id)}}">Take Quiz</a></div>{% endfor %}</div>
+<h2>My Badges</h2><div class="badges">{% for b in badges %}<span class="badge">{{b.icon}} {{b.name}}</span>{% else %}<p>Complete activities to earn badges!</p>{% endfor %}</div>
+<div class="quick"><a class="btn" href="{{url_for('daily_challenge')}}">🔥 Daily Challenge</a><a class="btn" href="{{url_for('certificate')}}">🎓 Certificate</a></div>
+{% endblock %}

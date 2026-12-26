@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card lesson">
+<span class="pill">{{lesson.subject}}</span><h1>{{lesson.title}}</h1><p class="big">{{lesson.content}}</p>
+<div class="toolbar"><button class="btn" onclick="speak(document.querySelector('.big').innerText)">🔊 Voice Reading</button>
+<button class="btn secondary" onclick="startSpeech()">🎤 Speak</button><button class="btn secondary" onclick="playSound()">🔔 Sound</button></div>
+<div class="character">🧸 <span>Great learners keep trying! 🌟</span></div>
+<button class="btn" onclick="completeLesson({{lesson.id}})">✓ Mark Lesson Complete</button>
+<p id="status"></p></div>
+{% endblock %}

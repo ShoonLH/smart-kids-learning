@@ -1,0 +1,23 @@
+
+{% extends "base.html" %}{% block content %}
+<h1>Teacher Dashboard 👩‍🏫</h1>
+<div class="grid stats">
+<div class="stat">👧 Students <b>{{students|length}}</b></div><div class="stat">📚 Lessons <b>{{lessons|length}}</b></div><div class="stat">📝 Quizzes <b>{{quizzes|length}}</b></div>
+</div>
+<div class="grid two">
+<section class="card"><h2>Add Lesson</h2>
+<form method="post" action="{{url_for('add_lesson')}}">
+<label>Subject<select name="subject_id">{% for s in subjects|default([]) %}<option value="{{s.id}}">{{s.name}}</option>{% endfor %}
+{% if not subjects %}<option value="1">English</option><option value="2">Mathematics</option>{% endif %}</select></label>
+<label>Title<input name="title" required></label><label>Content<textarea name="content" required></textarea></label>
+<label>Level<input name="level" value="KG"></label><label>Points<input name="points" type="number" value="10"></label>
+<button class="btn">Add Lesson</button></form></section>
+<section class="card"><h2>Add Quiz</h2>
+<form method="post" action="{{url_for('add_quiz')}}">
+<label>Lesson<select name="lesson_id">{% for l in lessons %}<option value="{{l.id}}">{{l.title}}</option>{% endfor %}</select></label>
+<label>Title<input name="title" required></label><label>Description<textarea name="description"></textarea></label>
+<button class="btn">Add Quiz</button></form></section>
+</div>
+<section class="card"><h2>Lessons</h2>{% for l in lessons %}<div class="row"><b>{{l.title}}</b><span>{{l.subject}} • {{l.points}} pts</span></div>{% endfor %}</section>
+<section class="card"><h2>Quiz</h2>{% for q in quizzes %}<div class="row"><b>{{q.title}}</b><span>{{q.lesson}}</span></div>{% endfor %}</section>
+{% endblock %}

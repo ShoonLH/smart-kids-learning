@@ -1,0 +1,13 @@
+
+{% extends "base.html" %}{% block content %}
+<section class="hero">
+  <div><h1>Learn, Play & Grow! 🌈</h1><p>An interactive gamified learning platform for Kindergarten children.</p>
+  <a class="btn" href="{{ url_for('login') }}">Start Learning 🚀</a></div>
+  <div class="mascot">🧒📚</div>
+</section>
+<div class="grid cards">
+{% for title,icon,text in [('English','🔤','ABC, phonics, colors, family and greetings'),('Math','🔢','Numbers, counting, addition and shapes'),('Knowledge','🌍','Plants, planets, seasons and safety'),('Creative','🎨','Drawing, music and memory games'),('Games','🎮','Quizzes, matching and daily challenges'),('Parents','👨‍👩‍👧','Monitor progress and learning activity')] %}
+<div class="card"><div class="icon">{{icon}}</div><h3>{{title}}</h3><p>{{text}}</p></div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="card center"><div class="celebrate">🎉</div><h1>Great Job!</h1><h2>{{score}} / {{total}}</h2>
+<p>{% if total and score==total %}Perfect! You earned a 🏆 badge!{% elif total and score>=total/2 %}Well done! Keep practicing! ⭐{% else %}Good try! You can try again and improve. 💪{% endif %}</p>
+<a class="btn" href="{{url_for('student_dashboard')}}">Back to Learning</a></div>
+{% endblock %}

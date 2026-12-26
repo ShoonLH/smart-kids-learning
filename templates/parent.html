@@ -1,0 +1,7 @@
+
+{% extends "base.html" %}{% block content %}
+<h1>Parent Control 👨‍👩‍👧</h1><p>Monitor your child's learning progress without changing their learning experience.</p>
+{% for s,done,points,results in data %}<section class="card"><h2>{{s.full_name}}</h2>
+<div class="grid stats"><div class="stat">📚 Completed <b>{{done}}</b></div><div class="stat">⭐ Points <b>{{points}}</b></div></div>
+<h3>Recent Quiz Results</h3>{% for r in results %}<div class="row"><span>{{r.title}}</span><b>{{r.score}}/{{r.total}}</b></div>{% else %}<p>No quizzes yet.</p>{% endfor %}</section>{% endfor %}
+{% endblock %}

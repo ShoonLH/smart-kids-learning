@@ -1,0 +1,6 @@
+
+{% extends "base.html" %}{% block content %}
+<h1>🏆 Leaderboard</h1><div class="card table-wrap"><table><tr><th>Rank</th><th>Student</th><th>Lessons</th><th>Points</th></tr>
+{% for r in rows %}<tr><td>{{loop.index}} {% if loop.index==1 %}🥇{% elif loop.index==2 %}🥈{% elif loop.index==3 %}🥉{% endif %}</td><td>{{r.full_name}}</td><td>{{r.lessons}}</td><td><b>{{r.points}}</b> ⭐</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+
+{% extends "base.html" %}{% block content %}
+<div class="certificate"><div class="cert-border"><div class="cert-icon">🎓</div><h1>Certificate of Achievement</h1>
+<p>This certificate is proudly presented to</p><h2>{{student.full_name}}</h2><p>for completing <b>{{done}}</b> learning activities in</p><h3>🌈 Smart Kids Interactive Learning</h3><p>Keep learning, keep playing, keep growing! ⭐</p>
+<button class="btn" onclick="window.print()">🖨 Print Certificate</button></div></div>
+{% endblock %}
